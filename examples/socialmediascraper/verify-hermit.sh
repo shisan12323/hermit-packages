@@ -13,6 +13,7 @@ printf '%s\n' 'no-git = true' 'idea = false' > "$HERMIT_USER_CONFIG"
 hermit version
 hermit validate "file://$root"
 hermit manifest add-digests "$root/socialmediascraper-mcp.hcl"
+mkdir -p "$RUNNER_TEMP/hermit-project"
 hermit init --sources="file://$root" "$RUNNER_TEMP/hermit-project"
 cd "$RUNNER_TEMP/hermit-project"
 source ./bin/activate-hermit
