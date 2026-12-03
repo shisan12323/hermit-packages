@@ -11,7 +11,7 @@ platform "linux" "amd64" {
 
 on "unpack" {
   run {
-    cmd = "sh"
+    cmd = "/bin/sh"
     args = ["-s", "--", "${root}"]
     stdin = <<-SCRIPT
       set -eu
