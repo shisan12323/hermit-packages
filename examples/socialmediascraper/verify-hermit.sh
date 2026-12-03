@@ -18,7 +18,15 @@ hermit init --sources="file://$root" "$RUNNER_TEMP/hermit-project"
 cd "$RUNNER_TEMP/hermit-project"
 source ./bin/activate-hermit
 hermit version
-hermit install socialmediascraper-mcp-0.1.1
+# Ordinary compatibility confirmation: current Linuxamd64 is supported,
+# darwin is deliberately unsupported. The unchanged CLI fsyncs stdout,
+# so capture this interactive step to a regular file, then publish its log.
+set +e
+printf 'y\n' | hermit install socialmediascraper-mcp-0.1.1 > "$RUNNER_TEMP/hermit-install.log" 2>&1
+install_status=$?
+set -e
+cat "$RUNNER_TEMP/hermit-install.log"
+test "$install_status" -eq 0
 node --version
 node -e 'if(process.versions.node!=="22.23.5")process.exit(1)'
 socialmediascraper-mcp-check
